@@ -1,0 +1,8 @@
+{
+  "name": "egceramics",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // L'archivio delle impostazioni viene creato da solo al primo deploy
+  "kv_namespaces": [{ "binding": "SITO" }]
+}
