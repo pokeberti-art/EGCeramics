@@ -290,6 +290,8 @@ let largo = innerWidth; addEventListener('resize', () => { if (innerWidth !== la
 $('#ghirlanda').innerHTML = Array.from({length: Math.max(9, innerWidth / 62 | 0)}, (_, i) => `<i style="--y:${Math.round(8 + Math.abs(Math.sin(i * .9)) * 30)}px;--d:-${i * .37 % 2.6}s"></i>`).join('');
 
 /* ---------- Applica le impostazioni ---------- */
+// Accetta un link intero o solo @nome; da Instagram toglie i codici in coda (?avpt=…)
+const social = (k, v) => { v = v.trim(); if (!/[./]/.test(v)) return `https://www.${k}.com/${encodeURIComponent(v.replace(/^@/, ''))}`; return web(k === 'instagram' ? v.replace(/[?#].*$/, '') : v); };
 const web = u => /^https?:\/\//i.test(u) ? u : 'https://' + u;
 function applica(griglia = true) {
   const nat = S.versione === 'natale'; document.documentElement.dataset.v = nat ? 'natale' : 'classica';
@@ -300,7 +302,7 @@ function applica(griglia = true) {
   if (C('email')) v.push(['Email', C('email'), 'mailto:' + C('email')]);
   if (C('indirizzo')) v.push(['Dove siamo', C('indirizzo'), 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('EG Ceramics ' + C('indirizzo').replace(/\n/g, ' '))]);
   if (C('orari')) v.push(['Orari', C('orari')]);
-  for (const k of ['instagram', 'facebook']) if (C(k)) v.push([k === 'instagram' ? 'Instagram' : 'Facebook', C(k).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), web(C(k))]);
+  for (const k of ['instagram', 'facebook']) if (C(k)) v.push([k === 'instagram' ? 'Instagram' : 'Facebook', 'EG Ceramics', social(k, C(k))]);
   $('#recapiti').innerHTML = v.map(([a, b, h]) => { const t = h ? 'a' : 'div'; return `<${t}${h ? ` href="${esc(h)}"${/^http/.test(h) ? ' target="_blank" rel="noopener"' : ''}` : ''}><small>${a}</small><b>${esc(b)}</b></${t}>`; }).join('');
   $('#legale').textContent = [C('ragione'), C('indirizzo').replace(/\n/g, ', '), C('piva') && 'P. IVA ' + C('piva')].filter(Boolean).join('. ');
   $('#n-tel').href = telHref(C('tel1')); $('#n-tel').hidden = !C('tel1'); $('#n-mail').href = 'mailto:' + C('email'); $('#n-mail').hidden = !C('email');
