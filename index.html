@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it" data-v="natale">
+<head>
+<meta charset="utf-8">
+<title>EG Ceramics Deruta</title>
+<meta name="claude:search" content="Sito vetrina di EG Ceramics, palline di Natale in ceramica da Deruta. Si sfoglia il catalogo per forma e colore, si scelgono pezzi e quantità e si invia la richiesta per email o in PDF con i codici, senza prezzi. Palline appese che oscillano, sezione che si accende, versione natalizia rossa e versione classica turchese, area impostazioni.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Palline di Natale, campane, fusi e gioielli in ceramica da Deruta. Scegli i pezzi e invia la tua richiesta in un tocco.">
+<meta name="theme-color" content="#97101f">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#collezione">Vai alla collezione</a>
+
+<header id="testata">
+  <a class="marchio" href="#inizio" aria-label="EG Ceramics, inizio pagina"><img id="logo" src="img/logo-natale.webp" alt="EG Ceramics" width="64" height="64"></a>
+  <nav aria-label="Sezioni">
+    <a href="#collezione">Collezione</a><a href="#luce">Traforate</a><a href="#azienda">L’azienda</a><a href="#contatti">Contatti</a>
+  </nav>
+  <a class="vai" href="#richiesta">La tua richiesta <b id="conta">0</b></a>
+</header>
+
+<main>
+<section id="inizio">
+  <div id="ghirlanda" aria-hidden="true"></div>
+  <div id="appese" aria-hidden="true"></div>
+  <canvas id="neve" aria-hidden="true"></canvas>
+  <div class="titolo">
+    <h1 data-t="heroTitolo"></h1>
+    <div>
+      <p data-t="heroTesto"></p>
+      <a class="btn pieno" href="#collezione" data-t="heroBottone"></a>
+    </div>
+  </div>
+</section>
+
+<section id="collezione">
+  <div class="testa">
+    <h2 data-t="colTitolo"></h2>
+    <p data-t="colTesto"></p>
+  </div>
+  <div id="forme" role="group" aria-label="Filtra per tipo"></div>
+  <div class="filtri">
+    <div id="colori" role="group" aria-label="Filtra per colore"></div>
+    <label class="cerca"><span class="sr">Cerca per codice o nome</span><input id="cerca" type="search" placeholder="Cerca un codice, es. PA/BL" autocomplete="off"></label>
+  </div>
+  <p id="esito" aria-live="polite"></p>
+  <div id="griglia"></div>
+  <button class="btn" id="altre" type="button"></button>
+</section>
+
+<section id="luce" class="accesa">
+  <div class="lampade">
+    <button type="button" class="lampada" data-apri="CAMP-TRC" aria-label="Apri Campana Traforata"><img class="off" src="img/CAMP-TRC.webp" alt=""><img class="on" src="img/CAMP-TRC-2.webp" alt="Campana traforata celeste, accesa"></button>
+    <button type="button" class="lampada" data-apri="PA-TRA" aria-label="Apri Palla Traforata"><img class="off" src="img/PA-TRA.webp" alt=""><img class="on" src="img/PA-TRA-2.webp" alt="Palla traforata avorio e oro, accesa"></button>
+  </div>
+  <div class="dice">
+    <h2 data-t="luceTitolo"></h2>
+    <p data-t="luceTesto"></p>
+    <button type="button" id="interruttore" role="switch" aria-checked="true"><i></i><span>Luce accesa</span></button>
+  </div>
+</section>
+
+<section id="azienda">
+  <div class="figura" aria-hidden="true"><img src="img/PA-DECBL.webp" alt="" data-lento="-.12"><img src="img/FU-DECP.webp" alt="" data-lento=".1"></div>
+  <div class="dice">
+    <h2 data-t="storiaTitolo"></h2>
+    <div data-t="storiaTesto" data-par></div>
+  </div>
+</section>
+
+<section id="auguri" class="solo-natale"><img src="img/auguri.webp" width="1220" height="804" loading="lazy" alt="Che la magia del Natale riempia il tuo cuore di gioia, la tua casa di serenità e i tuoi progetti di nuova energia. Buon Natale da tutto il team di EG Ceramics"></section>
+
+<section id="richiesta">
+  <div class="testa">
+    <h2 data-t="ricTitolo"></h2>
+    <p data-t="ricTesto"></p>
+  </div>
+  <div class="due">
+    <div class="lista">
+      <div id="vuota"><img src="img/CIP-BI.webp" alt=""><p>Non hai ancora scelto nessun pezzo.</p><a class="btn" href="#collezione">Sfoglia la collezione</a></div>
+      <ul id="righe"></ul>
+      <p id="totale" hidden></p>
+    </div>
+    <form id="modulo" novalidate>
+      <label>Nome o negozio<input id="c-nome" name="nome" autocomplete="name"></label>
+      <label>Telefono<input id="c-tel" name="tel" type="tel" autocomplete="tel"></label>
+      <label>Email<input id="c-mail" name="mail" type="email" autocomplete="email"></label>
+      <label>Note<textarea id="c-note" name="note" rows="3" placeholder="Data, consegna, domande"></textarea></label>
+      <label class="spunta"><input id="c-conf" type="checkbox"><span>Vorrei sapere anche della confezione</span></label>
+      <p class="avviso" data-t="avviso"></p>
+      <div class="azioni">
+        <a class="btn pieno" id="a-mail" href="#richiesta">Invia per email</a>
+        <a class="btn" id="a-wa" target="_blank" rel="noopener" hidden>Invia su WhatsApp</a>
+        <button class="btn" id="a-cond" type="button">Condividi</button>
+        <button class="btn" id="a-pdf" type="button">Scarica PDF</button>
+        <button class="btn" id="a-copia" type="button">Copia il testo</button>
+      </div>
+      <p id="stato" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="contatti">
+  <h2 data-t="contTitolo"></h2>
+  <p data-t="contTesto"></p>
+  <div id="recapiti"></div>
+</section>
+</main>
+
+<footer>
+  <img id="logo2" src="img/logo.webp" alt="EG Ceramics" width="96" height="96" loading="lazy">
+  <div><p id="legale"></p><p>Questo sito non usa cookie di profilazione. Le palline scelte e i dati scritti nella richiesta restano sul tuo dispositivo finché non decidi di inviarli.</p></div>
+  <button type="button" id="gestione">Area riservata</button>
+</footer>
+
+<a id="barra" href="#richiesta" hidden><span></span><b>Rivedi e invia</b></a>
+
+<aside id="notifica" role="status" aria-live="polite" inert>
+  <img src="icon.png" alt="" width="44" height="44">
+  <div><strong>EG Ceramics</strong><p data-t="avviso"></p><div class="n-az"><a id="n-tel">Chiama</a><a id="n-mail">Scrivi un’email</a></div></div>
+  <button type="button" id="n-x" aria-label="Chiudi avviso">×</button>
+</aside>
+
+<dialog id="scheda" aria-labelledby="s-nome">
+  <button type="button" class="chiudi" aria-label="Chiudi">×</button>
+  <div class="palco"><div id="s-foto"></div><button type="button" id="s-retro" hidden></button></div>
+  <div class="dati">
+    <h2 id="s-nome"></h2>
+    <dl id="s-dati"></dl>
+    <div id="s-qta"></div>
+    <div class="scorri"><button type="button" class="btn" id="s-prec">Precedente</button><button type="button" class="btn" id="s-succ">Successiva</button></div>
+  </div>
+</dialog>
+
+<dialog id="pannello" aria-labelledby="p-tit">
+  <div class="p-testa"><h2 id="p-tit">Impostazioni del sito</h2><button type="button" class="chiudi" aria-label="Chiudi">×</button></div>
+  <form id="p-accesso" hidden><label>Password<input id="p-pass" type="password" autocomplete="current-password"></label><button class="btn pieno">Entra</button><p role="status"></p></form>
+  <div id="p-corpo" hidden>
+    <fieldset class="versioni"><legend>Versione del sito</legend>
+      <label><input type="radio" name="ver" value="natale" id="v-natale"><img src="img/logo-natale.webp" alt=""><span>Natale</span></label>
+      <label><input type="radio" name="ver" value="classica" id="v-classica"><img src="img/logo.webp" alt=""><span>Classica</span></label>
+      <p>Un clic e il sito cambia per tutti entro un minuto.</p>
+    </fieldset>
+    <details open><summary>Contatti</summary><div id="p-contatti"></div></details>
+    <details><summary>Testi</summary><div id="p-testi"></div></details>
+    <details><summary>Prodotti e foto</summary><p>Togli la spunta per nascondere un pezzo. Tocca “Foto” per aggiungerla o cambiarla.</p><div id="p-prodotti"></div></details>
+    <details><summary>QR code da mettere nelle confezioni</summary><div id="p-qr"><canvas id="qr" hidden></canvas><p id="qr-dice"></p><button type="button" class="btn" id="qr-salva" hidden>Scarica il QR code</button></div></details>
+    <div class="p-salva"><button type="button" class="btn pieno" id="p-salva">Salva e pubblica</button><button type="button" class="btn" id="p-orig">Ripristina i testi iniziali</button><p id="p-stato" role="status"></p></div>
+  </div>
+</dialog>
+
+<script src="prodotti.js"></script>
+<script src="app.js"></script>
+<script src="vendor/qrcode.js" defer></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+</body>
+</html>
